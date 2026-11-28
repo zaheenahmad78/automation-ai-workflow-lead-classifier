@@ -67,5 +67,14 @@
         "source": "website",
         "category": "Warm",
         "reply": "Hi Zaheen, thanks for reaching out! I\u2019d love to learn more about the type of software you\u2019re looking for and how we can help. Could we schedule a quick call or would you prefer to share more details here? Looking forward to chatting!"
+    },
+    {
+        "id": 7,
+        "name": "Test User",
+        "email": "test@example.com",
+        "message": "I want to buy your product urgently.",
+        "source": "website",
+        "category": "Hot",
+        "reply": "Hello Test User,\n\nThank you for reaching out with your urgent interest in our product! We\u2019re excited to help you get started right away. Could you let us know which product you\u2019re interested in and any specific requirements or questions you have? Once we have that, we can quickly provide the best options, pricing, and next steps to ensure you\u2019re fully equipped.\n\nLooking forward to assisting you promptly!\n\nBest regards,\n[Your Name]\n[Your Company]"
     }
 ]

@@ -4,9 +4,7 @@ from app.services.lead_service import LeadService
 import json
 
 router = APIRouter(prefix="/api/v1/leads", tags=["Leads"])
-
-# Yahan se 'backend/' hata diya hai
-JSON_FILE = "leads.json" 
+JSON_FILE = "leads.json"
 
 @router.post("/", response_model=LeadResponse)
 def create_lead(lead: LeadCreate):
@@ -33,3 +31,20 @@ def create_lead(lead: LeadCreate):
         json.dump(data, f, indent=4)
         
     return new_lead
+
+@router.get("/", response_model=list[LeadResponse])
+def get_all_leads():
+    try:
+        with open(JSON_FILE, "r") as f:
+            data = json.load(f)
+    except:
+        data = []
+        
+    # Purane data ko naye format mein convert karein
+    for item in data:
+        if "classification" in item and "category" not in item:
+            item["category"] = item["classification"]
+        if "suggested_reply" in item and "reply" not in item:
+            item["reply"] = item["suggested_reply"]
+            
+    return data
