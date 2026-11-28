@@ -8,7 +8,8 @@ export default function Home() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/v1/leads/")
+    // Yahan Render wala live backend URL daala hai
+    fetch("https://automation-ai-workflow-lead-classifier.onrender.com/api/v1/leads/")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch leads");
         return res.json();
