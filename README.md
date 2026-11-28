@@ -1,16 +1,12 @@
-\# Lead Automation System - Company X Assignment
+# Lead Automation System
 
+A production-ready lead management system that classifies inbound leads using LLM (Groq) and displays them on a dashboard.
 
+## 🏗️ Architecture
 
-\## 📌 Project Overview
-
-
-
-This project automates the lead management process for Company X. It accepts inbound leads from multiple channels (website form, WhatsApp, email), classifies them using an LLM (Hot/Warm/Cold), generates personalized replies, stores them, and displays them in a user-friendly dashboard.
-
-
-
-\## 🏗️ Architecture
-
-
-
+```mermaid
+flowchart LR
+    A[Webhook/n8n] --> B[FastAPI Backend]
+    B --> C[Groq LLM]
+    C --> D[(leads.json)]
+    D --> E[Next.js Frontend]
