@@ -20,7 +20,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://127.0.0.1:8000/lead",
+        "url": "https://automation-ai-workflow-lead-classifier.onrender.com/api/v1/leads/",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
