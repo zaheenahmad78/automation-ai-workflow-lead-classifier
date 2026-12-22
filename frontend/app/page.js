@@ -8,10 +8,18 @@ export default function Home() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Yahan Render wala live backend URL daala hai
-    fetch("https://automation-ai-workflow-lead-classifier.onrender.com/api/v1/leads/")
+    const API_URL =
+      process.env.NEXT_PUBLIC_API_URL ||
+      "https://automation-ai-workflow-lead-classifier.onrender.com";
+    const API_KEY = process.env.NEXT_PUBLIC_ADMIN_API_KEY || "dev-secret";
+
+    fetch(`${API_URL}/api/v1/leads/`, {
+      headers: {
+        "x-api-key": API_KEY,
+      },
+    })
       .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch leads");
+        if (!res.ok) throw new Error(`Failed to fetch leads (${res.status})`);
         return res.json();
       })
       .then((data) => {
@@ -68,6 +76,14 @@ export default function Home() {
                   >
                     {lead.category}
                   </span>
+                </p>
+                <p style={{ marginTop: "0.5rem" }}>
+                  <strong>Confidence:</strong>{" "}
+                  {lead.confidence !== null && lead.confidence !== undefined
+                    ? `${Math.round(lead.confidence * 100)}%`
+                    : "N/A"}{" "}
+                  | <strong>Review:</strong> {lead.review_status || "auto"}
+                  {lead.needs_review ? " (Pending human review)" : ""}
                 </p>
                 <p style={{ marginTop: "0.5rem", fontStyle: "italic" }}>
                   Reply: {lead.reply}
