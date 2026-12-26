@@ -1,4 +1,6 @@
-# Lead Automation System for Company X
+# AI Workflow Lead Classifier
+
+> Project history: first built in 2024, rebuilt in 2026 with structured output, a human review queue and an evaluation set.
 
 Classifies inbound sales leads into **Hot / Warm / Cold** using an LLM with **validated structured output**, generates a personalized reply, and routes **low-confidence leads to a human review queue**.
 
@@ -76,14 +78,14 @@ Approve it:
 
 ```bash
 curl -X POST https://automation-ai-workflow-lead-classifier.onrender.com/api/v1/leads/10/review \
-  -H "x-api-key: dev-secret" \
+  -H "x-api-key: <your ADMIN_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{"action": "approve"}'
 ```
 
 ## Evaluation
 
-Evaluated on **50 labelled leads** (17 Hot, 16 Warm, 17 Cold) using `openai/gpt-oss-20b`:
+Evaluated on **50 labelled leads** (17 Hot, 17 Warm, 16 Cold) using `openai/gpt-oss-20b`:
 
 | Metric | Value |
 |---|---|
@@ -115,7 +117,7 @@ The script sleeps 7 seconds between calls to stay within Groq's free-tier 10 RPM
 1. Copy `.env.example` to `.env` and set:
    ```env
    GROQ_API_KEY=<your Groq API key>
-   ADMIN_API_KEY=dev-secret
+   ADMIN_API_KEY=<choose a long random key>
    ```
 
 2. Install and start the backend:
@@ -142,7 +144,7 @@ The script sleeps 7 seconds between calls to stay within Groq's free-tier 10 RPM
 |---|---|---|
 | Backend | Render (Python web service) | Set `GROQ_API_KEY` and `ADMIN_API_KEY` env vars |
 | Frontend | Vercel (root directory `frontend`) | Set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_ADMIN_API_KEY` |
-| Storage | `leads.json` on disk | Fine for a take-home; swap for Postgres in production |
+| Storage | `leads.json` on disk | Fine for a demo; swap for Postgres in production |
 
 ## Tests
 
